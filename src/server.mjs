@@ -1,6 +1,7 @@
 import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
 import {z} from 'zod';
+import {createRequire} from 'node:module';
 import {invoke} from './bridge.mjs';
 import {discuss} from './discussion.mjs';
 import {findChats,sendToChat} from './chats.mjs';
@@ -9,7 +10,8 @@ import {renderDiscussionUpdate,renderPeerResult,renderTranscript} from './record
 const formatSchema={format:z.enum(['markdown','json']).default('markdown').describe('markdown (default) returns readable text; json returns the full structured object for scripts.')};
 const selectionSchema=peer=>({model:z.string().regex(modelPattern).optional().describe('Peer CLI model ID or alias; omit for CLI defaults. Use auto/default to reset.'),
   effort:z.enum([...effortLevels[peer],'auto','default']).optional().describe('Peer reasoning effort. Availability depends on the model; omit for CLI defaults. These settings affect the peer, not the host conversation.')});
-const server=new McpServer({name:'agent-peer-bridge',version:'0.7.1'});
+const {version}=createRequire(import.meta.url)('../package.json');
+const server=new McpServer({name:'agent-peer-bridge',version});
 const selected=process.argv.find(a=>a.startsWith('--peer='))?.slice(7);
 if(selected&&!['claude','codex'].includes(selected))throw Error('Invalid peer filter');
 for(const peer of selected?[selected]:['claude','codex']) for(const mode of ['review','ask','explain','plan-review']) {

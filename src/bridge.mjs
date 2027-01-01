@@ -74,7 +74,7 @@ export async function collect({cwd,files=[],include_diff=true,context=''},warnin
     const target=await fs.realpath(path.resolve(base,name));
     const rel=path.relative(base,target);
     if(rel==='..'||rel.startsWith('..'+path.sep)||path.isAbsolute(rel)) throw Error('File escapes cwd');
-    if(/(^|[\\/])(\.git|\.env[^\\/]*|auth\.json|\.credentials\.json)([\\/]|$)/i.test(rel)) throw Error('Credential/config file excluded');
+    if(/(^|[\\/])(\.git|\.env[^\\/]*|auth\.json|\.credentials\.json|\.local|todesk\.json|\.ssh|\.codex|\.claude)([\\/]|$)/i.test(target)) throw Error('Credential/config file excluded');
     const stat=await fs.stat(target);
     if(!stat.isFile()||stat.size>100000) throw Error('File must be regular and <=100KB');
     const buf=await fs.readFile(target);

@@ -14,6 +14,13 @@ if ((Get-FileHash -LiteralPath $RuntimeZip -Algorithm SHA256).Hash.ToLowerInvari
 $runtimeRoot=Join-Path $buildRoot 'runtime'
 Expand-Archive -LiteralPath $RuntimeZip -DestinationPath $runtimeRoot
 $stage=Join-Path $buildRoot 'agent-peer-bridge'
+# A developer may have run the optional bridge locally. Never bundle local state or Python caches.
+$skillRoot=Join-Path $bridgeRoot 'skills/todesk-claude'
+foreach ($item in Get-ChildItem -LiteralPath $skillRoot -Recurse -Force) {
+  if ($item.Name -match '^(\.local|vendor|__pycache__|todesk\.json)$|\.peer-backup-|\.sqlite3|\.py[co]$|\.whl$') {
+    throw 'Build from a clean tree. Local files found in the ToDesk skill.'
+  }
+}
 New-Item -ItemType Directory -Force $stage,(Join-Path $stage 'vendor/node'),(Join-Path $stage 'demo') | Out-Null
 foreach ($name in @('src','scripts','skills','examples','test','docs','installer','node_modules','package.json','package-lock.json','README.md','README.en.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','Install.cmd')) {
   Copy-Item -LiteralPath (Join-Path $bridgeRoot $name) -Destination $stage -Recurse -Force

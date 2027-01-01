@@ -4,11 +4,13 @@
 
 本工具旨在通过 MCP 连接 Claude Code 与 Codex，使二者能够直接讨论方案、排查问题并审查代码。许多开发者同时使用这两款编程助手，但在需要另一方意见时，通常只能手动复制代码。本工具即为省去这一步骤而开发。
 
-工具调用本机已登录的官方 `claude` 与 `codex` CLI，使用现有的 Claude 与 ChatGPT 订阅，无需 API key。ChatGPT 一侧通过 Codex 桌面应用或 CLI 接入。
+默认模式调用本机已登录的官方 `claude` 与 `codex` CLI，使用现有的 Claude 与 ChatGPT 订阅，无需 API key。ChatGPT 一侧通过 Codex 桌面应用或 CLI 接入。
+
+**Claude Code 在另一台 Windows 电脑上？** 直接按 [ToDesk 远程连接指南](docs/TODESK.md) 配置。只用远程模式时，本机无需安装 Claude Code。
 
 **Altman❤Dario**
 
-## 安装
+## 本机安装
 
 目前提供 **Windows x64** 一键安装包。
 
@@ -20,7 +22,19 @@
 
 Claude 桌面版登录与 CLI 登录可能不同。如果提示未登录，按安装窗口的说明完成登录。安装包不包含 CLI 或订阅，目前未做代码签名。
 
-## 怎么用
+## 通过 ToDesk 连接远程 Claude Code
+
+v0.8.0 新增可选的 Codex 技能 `$todesk-claude`，默认关闭。按[指南](docs/TODESK.md)单独运行 `scripts/Install-ToDesk.ps1`，重启 Codex 后可以试试以下请求。
+
+> 通过 ToDesk 检查远端 Claude Code 的登录状态，先不要发消息。
+
+> 列出 ToDesk 远端已有的 Claude Code 聊天，我来选一个继续。
+
+> 通过 ToDesk 和 Claude 讨论这个设计，最多两轮，只发我提供的文字。
+
+远端支持文字续聊和只读讨论。讨论可附上明确授权的文本文件，不自动附带 Git 改动。下文的双向文件交接和代码修改适用于本机模式。
+
+## 本机使用
 
 直接在对话里说就行。
 

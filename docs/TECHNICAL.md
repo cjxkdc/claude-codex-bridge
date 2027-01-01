@@ -2,9 +2,11 @@
 
 [返回 README](../README.md)。本文中的命令均在项目目录下执行。
 
+本文介绍本机双向桥。v0.8.0 起，Codex 还可通过独立的 `todesk-claude` MCP 和同名技能连接远程 Claude Code。该功能默认关闭，单独安装。依赖、会话选择、数据保存位置与卸载步骤见 [ToDesk 指南](TODESK.md)。
+
 ## 安装细节
 
-Windows 安装包默认安装到 `%LOCALAPPDATA%\AgentPeerBridge\versions\0.6.0`。安装后可以移走下载的安装包。
+Windows 安装包默认安装到 `%LOCALAPPDATA%\AgentPeerBridge\versions\0.8.0`。安装后可以移走下载的安装包。
 
 安装程序会查找符合要求的官方 CLI，备份用户配置，注册双方 MCP，并安装讨论技能。其他 MCP 配置会保留。查找逻辑在 `src/locate.mjs`，安装程序与运行时共用：
 

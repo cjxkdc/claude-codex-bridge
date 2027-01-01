@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- Add the optional [ToDesk integration](docs/TODESK.md#english) for Codex on Windows. The separate installer registers `todesk-claude` without requiring local Claude Code. The standard installer leaves it disabled on a fresh install.
+- Check an authorized workstation and its Claude subscription login, resume a user-selected Claude Code conversation, or start a separate read-only discussion. Each remote connection checks the configured hostname before transferring data.
+- Require an explicit chat selection for switching, track fixed-chat delivery by request ID and stop on unresolved sends. Remote discussions omit Git diffs and accept only explicitly selected files.
+
 ## 0.7.1
 
 - Fix diff generation overflowing JavaScript call arguments on large short-line rewrites and long unchanged suffixes. Valid file edits no longer fail and roll back because of this error.

@@ -7,3 +7,9 @@ reports/
 demo/*-result.json
 demo/*-discussion.json
 /VALIDATION.md
+__pycache__/
+*.py[cod]
+*.sqlite3*
+*.whl
+todesk.json
+*.peer-backup-*

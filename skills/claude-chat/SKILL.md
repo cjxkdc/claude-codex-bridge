@@ -3,7 +3,7 @@ name: claude-chat
 description: Send user-selected files to a named existing local Claude Code chat through agent-peer-bridge. Use when the user asks to transfer a file to a Claude or CC conversation, including approximate chat names. Does not access Claude website chats.
 ---
 
-Use `claude_find_chats` and `claude_send_to_chat` from `claude-peer` for existing Claude Code conversations. This differs from a fresh second-opinion discussion.
+Use `claude_find_chats` and `claude_send_to_chat` from `claude-peer` for existing local Claude Code conversations. For explicit ToDesk requests use the optional `todesk-claude` skill. Its remote chat accepts text only. Never substitute a local chat.
 
 The human's request to send files to a specified chat authorizes that concrete transfer. Identify the actual file(s) from conversation context; if unclear, ask which file, without guessing or widening the set. Files must be inside the chosen absolute source cwd.
 

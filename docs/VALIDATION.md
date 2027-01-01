@@ -1,4 +1,10 @@
-# Verification · v0.7.1
+# Verification · v0.8.0
+
+- Windows x64 with Node.js 24.21.0 and Python 3.12 passed 71 Node tests and 12 Python tests. To repeat after `npm ci`, run `npm test`, `python -I -B skills/todesk-claude/scripts/test_link.py` and `python -I -B skills/todesk-claude/scripts/test_fixed.py`.
+- Installed the optional integration with Windows PowerShell 5.1, a separate Codex home and the hash-checked pywinpty wheel. Verified the Codex entry, the 480-second tool timeout, the skill and its display metadata. The MCP stdio server listed all three tools offline.
+- Tested the Windows ConPTY transport against simulated ToDesk and Claude endpoints. The login check succeeded, the fixed session ID survived reconnection, and an unexpected hostname stopped the exchange before the worker or request was sent. The test terminals closed. No live workstation or Claude subscription was used for these checks.
+
+## Earlier v0.7.1 verification
 
 - 62 automated tests pass on Windows. The three new regression tests failed against v0.7.0 before the fix: a 90,000-line rewrite, a 140,000-line unchanged suffix, and an approved edit that previously rolled back after writing.
 - The approved edit uses a 90KB original and 100KB replacement, both inside the existing file limits. The replacement stays applied, the backup preserves the original, and Markdown/JSON discussion records save the applied status, line counts and bounded diff. No live model call is needed to reproduce or verify this failure.

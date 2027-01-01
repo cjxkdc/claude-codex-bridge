@@ -1,0 +1,4 @@
+interface:
+  display_name: "ToDesk 远程 Claude"
+  short_description: "通过 ToDesk 续聊选定的远程 Claude Code 会话，或进行限轮讨论"
+  default_prompt: "用 $todesk-claude 和 ToDesk 上的 Claude 讨论这个问题，最多 3 轮，最后总结共识和分歧。"

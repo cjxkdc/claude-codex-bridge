@@ -4,11 +4,13 @@
 
 This tool connects Claude Code and Codex over MCP so that they can discuss designs, debug problems and review code directly. Many developers use both assistants, but when they want the other's opinion they usually have to copy code across by hand. The tool was built to remove that step.
 
-It drives the official `claude` and `codex` CLIs already logged in on the local machine and uses existing Claude and ChatGPT subscriptions, with no API keys required. The ChatGPT side connects through the Codex desktop app or CLI.
+By default, it drives the official `claude` and `codex` CLIs already logged in on the local machine and uses existing Claude and ChatGPT subscriptions, with no API keys required. The ChatGPT side connects through the Codex desktop app or CLI.
+
+**Running Claude Code on another Windows PC?** Follow the [ToDesk guide](docs/TODESK.md#english). Remote-only use requires no local Claude installation.
 
 **Altman❤Dario**
 
-## What it does
+## Local features
 
 - **Bounded discussions.** Ask either assistant to discuss a problem with the other for 1–20 rounds (default 3). One round is one message from the current assistant and one reply from the other. The discussion stops at the limit or earlier, and the current assistant summarizes agreement, disagreements and next steps.
 - **One-shot review.** `review`, `ask`, `explain` and `plan-review` send a read-only snapshot of the files and diff you choose to the other model.
@@ -19,7 +21,7 @@ It drives the official `claude` and `codex` CLIs already logged in on the local 
 
 Works in both directions: Claude Code can call Codex, and Codex can call Claude Code.
 
-## Install
+## Local installation
 
 A one-click installer is currently available for **Windows x64**.
 
@@ -31,7 +33,19 @@ The installer bundles its own Node runtime and does not need administrator right
 
 The Claude desktop login and the Claude CLI login can differ. If you are told the CLI is not logged in, follow the instructions shown by the installer. The installer does not include either CLI or any subscription. It is not code-signed yet, so Windows SmartScreen may warn on first run.
 
-## Usage
+## Connect to Claude Code over ToDesk
+
+The optional `$todesk-claude` Codex skill is off by default. Run `scripts/Install-ToDesk.ps1` as described in the [setup guide](docs/TODESK.md#english), restart Codex and try one of these requests.
+
+> Check the remote Claude Code login over ToDesk without sending a message.
+
+> List my Claude Code chats on ToDesk so I can pick one to resume.
+
+> Discuss this design with Claude over ToDesk for up to two rounds. Share only the text I provided.
+
+Remote chats accept text only. Read-only discussions can include explicitly approved text files and omit Git diffs. Two-way file handoff and editing apply to local use.
+
+## Local usage
 
 Just ask in plain language.
 
@@ -68,7 +82,7 @@ The bridge checks every proposed change, backs up the original and stops on conf
 
 Records are written to `reports/discussions/` in the install directory, one Markdown file and one JSON file per discussion. They contain both sides' messages, the settings used each round and the actual edit results, but not the models' internal reasoning. Say "open the discussion record" to get the path.
 
-## Scope and privacy
+## Local scope and privacy
 
 - Read-only by default. Edits happen only on files you name, when you allow it.
 - Only the files, diffs and context you choose are sent, not the whole repository or chat history. That material goes to the respective official model service.

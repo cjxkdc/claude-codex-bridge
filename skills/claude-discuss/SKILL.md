@@ -3,6 +3,8 @@ name: claude-discuss
 description: Discuss any topic with locally logged-in Claude Code through agent-peer-bridge, with a user-specified round limit, from everyday questions such as what to eat to implementation, design or debugging. Use when asked to discuss or chat with CC or Claude, including joint debugging and second opinions.
 ---
 
+For explicit ToDesk requests use the optional `todesk-claude` skill. If unavailable, report that remote setup is required. Never substitute a local call for a remote request.
+
 Use `claude_discuss` from MCP server `claude-peer`. The current Codex conversation is the host; only Claude CLI is launched. For one-pass review use `claude_review`.
 
 For sending files into a named EXISTING Claude Code chat, use the claude-chat skill and claude_find_chats/claude_send_to_chat, rather than starting a new discussion.
